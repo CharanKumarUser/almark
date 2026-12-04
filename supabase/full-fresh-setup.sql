@@ -477,17 +477,19 @@ create index if not exists businesses_search_tsv_idx
   using gin (
     to_tsvector(
       'simple',
-      coalesce(name, '') || ' ' ||
-      coalesce(category, '') || ' ' ||
-      coalesce(subcategory, '') || ' ' ||
-      coalesce(state, '') || ' ' ||
-      coalesce(city, '') || ' ' ||
-      coalesce(area, '') || ' ' ||
-      coalesce(description, '') || ' ' ||
-      coalesce(functional_area, '') || ' ' ||
-      coalesce(specialization, '') || ' ' ||
-      coalesce(industry, '') || ' ' ||
-      coalesce(resume_title, '')
+      (
+        coalesce(name, '') || ' ' ||
+        coalesce(category, '') || ' ' ||
+        coalesce(subcategory, '') || ' ' ||
+        coalesce(state, '') || ' ' ||
+        coalesce(city, '') || ' ' ||
+        coalesce(area, '') || ' ' ||
+        coalesce(description, '') || ' ' ||
+        coalesce(functional_area, '') || ' ' ||
+        coalesce(specialization, '') || ' ' ||
+        coalesce(industry, '') || ' ' ||
+        coalesce(resume_title, '')
+      )
     )
   );
 
@@ -610,9 +612,6 @@ create index if not exists businesses_status_created_at_idx
 
 create index if not exists businesses_category_city_idx
   on public.businesses (category, city);
-
-create index if not exists businesses_name_trgm_idx
-  on public.businesses (name);
 
 -- Seed common location aliases
 insert into public.location_aliases (alias, canonical_name, kind, state_name)
@@ -815,7 +814,7 @@ create index if not exists businesses_area_trgm_idx
 -- Professional CRM hierarchy, assignment, transfers, analytics indexes, and seed leads.
 
 alter table if exists public.managed_admin_users
-  add column if not exists reports_to_id uuid references public.managed_admin_users(id) on delete set null,
+  add column if not exists reports_to_id bigint references public.managed_admin_users(id) on delete set null,
   add column if not exists state_scope text,
   add column if not exists city_scope text,
   add column if not exists team_code text,
