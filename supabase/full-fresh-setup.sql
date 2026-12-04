@@ -477,20 +477,17 @@ create index if not exists businesses_search_tsv_idx
   using gin (
     to_tsvector(
       'simple',
-      concat_ws(
-        ' ',
-        coalesce(name, ''),
-        coalesce(category, ''),
-        coalesce(subcategory, ''),
-        coalesce(state, ''),
-        coalesce(city, ''),
-        coalesce(area, ''),
-        coalesce(description, ''),
-        coalesce(functional_area, ''),
-        coalesce(specialization, ''),
-        coalesce(industry, ''),
-        coalesce(resume_title, '')
-      )
+      coalesce(name, '') || ' ' ||
+      coalesce(category, '') || ' ' ||
+      coalesce(subcategory, '') || ' ' ||
+      coalesce(state, '') || ' ' ||
+      coalesce(city, '') || ' ' ||
+      coalesce(area, '') || ' ' ||
+      coalesce(description, '') || ' ' ||
+      coalesce(functional_area, '') || ' ' ||
+      coalesce(specialization, '') || ' ' ||
+      coalesce(industry, '') || ' ' ||
+      coalesce(resume_title, '')
     )
   );
 
