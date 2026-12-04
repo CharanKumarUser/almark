@@ -1,0 +1,9 @@
+{
+  "name": "Allmark",
+  "description": "A premium local discovery platform by clg techsoft pvt ltd, similar to Justdial or Sulekha.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}
